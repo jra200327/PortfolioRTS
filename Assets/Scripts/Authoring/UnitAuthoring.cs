@@ -3,13 +3,17 @@ using UnityEngine;
 
 class UnitAuthoring : MonoBehaviour
 {
-    
+    public Faction faction;
+
     public class Baker : Baker<UnitAuthoring>
     {
         public override void Bake(UnitAuthoring authoring)
         {
             Entity entity = GetEntity(TransformUsageFlags.Dynamic);
-            AddComponent(entity, new Unit());
+            AddComponent(entity, new Unit
+            {
+                faction = authoring.faction,
+            });
         }
     }
 
@@ -17,5 +21,5 @@ class UnitAuthoring : MonoBehaviour
 
 public struct Unit : IComponentData
 {
-
+    public Faction faction;
 }
