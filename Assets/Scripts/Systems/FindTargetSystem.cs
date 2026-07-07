@@ -37,18 +37,20 @@ partial struct FindTargetSystem : ISystem
 
             if (collisionWorld.OverlapSphere(localTransform.ValueRO.Position, findTarget.ValueRO.range, ref distanceHitList, collisionFilter))
             {
-                Entity targetEntity = Entity.Null;
                 foreach(DistanceHit distanceHit in distanceHitList)
                 {
+                    if(!SystemAPI.Exists(distanceHit.Entity) || !SystemAPI.HasComponent<Unit>(distanceHit.Entity))
+                    {
+                        continue;
+                    }
                     Unit targetUnit = SystemAPI.GetComponent<Unit>(distanceHit.Entity);
                     if (targetUnit.faction == findTarget.ValueRO.targetFaction)
                     {
                         //Valid target
-                        targetEntity = distanceHit.Entity;
+                        target.ValueRW.targetEntity = distanceHit.Entity;
                         break;
                     }
                 }
-                target.ValueRW.targetEntity = targetEntity;
             }
         }
     }
