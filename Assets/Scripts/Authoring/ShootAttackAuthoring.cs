@@ -7,6 +7,7 @@ class ShootAttackAuthoring : MonoBehaviour
     public float timerMax;
     public int damageAmount;
     public float attackDistance;
+    public float bulletSpeed;
     public Transform bulletSpawnPositionTransform;
 
     public class Baker : Baker<ShootAttackAuthoring>
@@ -19,6 +20,7 @@ class ShootAttackAuthoring : MonoBehaviour
                 timerMax = authoring.timerMax,
                 damageAmount = authoring.damageAmount,
                 attackDistance = authoring.attackDistance,
+                bulletSpeed = authoring.bulletSpeed,
                 bulletSpawnLocalPosition = authoring.bulletSpawnPositionTransform.localPosition,
             });
         }
@@ -31,5 +33,13 @@ public struct ShootAttack : IComponentData
     public float timerMax;
     public int damageAmount;
     public float attackDistance;
+    public float bulletSpeed;
     public float3 bulletSpawnLocalPosition;
+    public onShootEvent onShoot;
+
+    public struct onShootEvent
+    {
+        public bool isTriggered;
+        public float3 shootFromPosition;
+    }
 }

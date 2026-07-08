@@ -252,4 +252,5 @@ MonoBehaviour:
   timerMax: 0.2
   damageAmount: 5
   attackDistance: 13
+  bulletSpeed: 60
   bulletSpawnPositionTransform: {fileID: 4021768383184862677}
